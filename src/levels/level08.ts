@@ -1,0 +1,72 @@
+import { WORLD_WIDTH, type LevelDef } from '../game/GameConfig';
+
+export const level08: LevelDef = {
+  id: 8,
+  name: 'Pinball Nightmare',
+  subtitle: 'High-speed bumper matrix, giant spinning wheels, and zero chill.',
+  difficulty: 'Hard',
+  worldWidth: WORLD_WIDTH,
+  worldHeight: 4100,
+  spawnX: 200,
+  spawnY: 165,
+  finishY: 3880,
+  finishX: 450,
+  finishWidth: 460,
+  skyTop: '#0d0724',
+  skyMid: '#312e81',
+  skyBottom: '#be123c',
+  accentColor: '#e879f9',
+  targetScores: [1600, 3000, 4600],
+  coinReward: 240,
+  obstacles: [
+    { type: 'platform', x: 200, y: 240, width: 200, height: 26, color: '#e879f9' },
+    // Dense pinball matrix row 1
+    { type: 'bumper', x: 300, y: 460, radius: 34, color: '#22d3ee' },
+    { type: 'bumper', x: 490, y: 460, radius: 34, color: '#f43f5e' },
+    { type: 'bumper', x: 680, y: 460, radius: 34, color: '#facc15' },
+    // Row 2 offset
+    { type: 'bumper', x: 200, y: 660, radius: 36, color: '#a855f7' },
+    { type: 'bumper', x: 390, y: 660, radius: 36, color: '#f97316' },
+    { type: 'bumper', x: 580, y: 660, radius: 36, color: '#22d3ee' },
+    { type: 'bumper', x: 740, y: 660, radius: 32, color: '#fb7185' },
+    // Giant pinball wheel
+    { type: 'wheel', x: 450, y: 1020, radius: 130, speed: 0.032, color: '#22d3ee' },
+    // Flipper ramps
+    { type: 'ramp', x: 210, y: 1320, width: 250, height: 26, angle: 0.34, color: '#facc15' },
+    { type: 'ramp', x: 690, y: 1320, width: 250, height: 26, angle: -0.34, color: '#facc15' },
+    { type: 'bouncy_ball', x: 400, y: 1280, radius: 26, color: '#fb7185' },
+    { type: 'bouncy_ball', x: 500, y: 1280, radius: 26, color: '#22d3ee' },
+    // Second pinball chamber
+    { type: 'bumper', x: 270, y: 1620, radius: 40, color: '#f43f5e' },
+    { type: 'bumper', x: 630, y: 1620, radius: 40, color: '#f43f5e' },
+    { type: 'trampoline', x: 450, y: 1840, width: 180, height: 26, power: 20 },
+    { type: 'bumper', x: 450, y: 1580, radius: 32, color: '#facc15' },
+    // Twin wheels
+    { type: 'wheel', x: 260, y: 2180, radius: 105, speed: -0.04, color: '#fb7185' },
+    { type: 'wheel', x: 640, y: 2180, radius: 105, speed: 0.04, color: '#a855f7' },
+    { type: 'springboard', x: 450, y: 2520, width: 180, height: 26, power: 21 },
+    // Lower bumper blitz
+    { type: 'bumper', x: 220, y: 2780, radius: 38, color: '#f97316' },
+    { type: 'bumper', x: 450, y: 2880, radius: 42, color: '#22d3ee' },
+    { type: 'bumper', x: 680, y: 2780, radius: 38, color: '#f97316' },
+    { type: 'boxing_glove', x: 760, y: 3120, hitSide: 'left', speed: 2.7, range: 175 },
+    { type: 'bumper', x: 300, y: 3200, radius: 36, color: '#facc15' },
+    { type: 'wheel', x: 450, y: 3500, radius: 120, speed: 0.036, color: '#f43f5e' },
+    { type: 'bouncy_ball', x: 220, y: 3620, radius: 28, color: '#facc15' },
+    { type: 'bouncy_ball', x: 680, y: 3620, radius: 28, color: '#22d3ee' },
+  ],
+  coins: [
+    { x: 395, y: 460 },
+    { x: 585, y: 460 },
+    { x: 295, y: 660 },
+    { x: 485, y: 660 },
+    { x: 450, y: 840 },
+    { x: 450, y: 1180 },
+    { x: 450, y: 1460 },
+    { x: 450, y: 1730 },
+    { x: 450, y: 2180 },
+    { x: 450, y: 2410 },
+    { x: 450, y: 2740 },
+    { x: 450, y: 3320 },
+  ],
+};

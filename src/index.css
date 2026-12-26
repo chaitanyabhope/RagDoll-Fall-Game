@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+:root {
+  --font-display: "Arial Rounded MT Bold", "Hiragino Maru Gothic ProN", "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-body: "Nunito", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+
+  --navy-deep: #0b1122;
+  --navy-base: #0e1528;
+  --navy-panel: #162040;
+  --navy-panel-alt: #1e2b54;
+  --purple-main: #7c3aed;
+  --cyan-main: #22d3ee;
+  --orange-main: #f97316;
+  --yellow-main: #facc15;
+  --coral-main: #fb7185;
+  --emerald-main: #34d399;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: var(--navy-base);
+    color: #ffffff;
+    font-family: var(--font-body);
+    overscroll-behavior: none;
+    touch-action: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button {
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-score {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile arcade button style (no backdrop blur, crisp shadow bevel) */
+.btn-arcade {
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), filter 140ms ease, box-shadow 140ms ease;
+}
+.btn-arcade:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.02);
+  filter: brightness(1.06);
+}
+.btn-arcade:active:not(:disabled) {
+  transform: translateY(3px) scale(0.98);
+}
+
+.text-outline-dark {
+  text-shadow:
+    0 3px 0 rgba(11, 17, 34, 0.95),
+    0 0 1px rgba(11, 17, 34, 0.95);
+}
+
+.text-outline-heavy {
+  text-shadow:
+    -2px -2px 0 #0b1122,
+    2px -2px 0 #0b1122,
+    -2px 2px 0 #0b1122,
+    2px 2px 0 #0b1122,
+    0 4px 0 #0b1122;
+}
+
+/* Smooth screen enter animation (compositor-only) */
+@keyframes screenIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-screen-in {
+  animation: screenIn 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes floatBob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float-bob {
+  animation: floatBob 2.8s ease-in-out infinite;
+}
+
+@keyframes pulseRing {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+.animate-pulse-cta {
+  animation: pulseRing 2.1s ease-in-out infinite;
+}
+
+/* Custom arcade range slider */
+input[type="range"].arcade-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 10px;
+  border-radius: 9999px;
+  background: #0b1122;
+  outline: none;
+  border: 2px solid #2d3e72;
+}
+
+input[type="range"].arcade-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #22d3ee;
+  border: 3px solid #0b1122;
+  box-shadow: 0 2px 0 #0b1122;
+  cursor: pointer;
+}
+
+input[type="range"].arcade-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #22d3ee;
+  border: 3px solid #0b1122;
+  box-shadow: 0 2px 0 #0b1122;
+  cursor: pointer;
+}
+
+/* Custom subtle scrollbars for modal lists */
+.arcade-scroll {
+  overflow-y: auto;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+}
+.arcade-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.arcade-scroll::-webkit-scrollbar-track {
+  background: rgba(11, 17, 34, 0.5);
+  border-radius: 9999px;
+}
+.arcade-scroll::-webkit-scrollbar-thumb {
+  background: #334880;
+  border-radius: 9999px;
+}
+.arcade-scroll::-webkit-scrollbar-thumb:hover {
+  background: #4762ab;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-bob,
+  .animate-pulse-cta,
+  .animate-screen-in {
+    animation: none !important;
+  }
+}
+
+/* Helpful landscape hint on very short phones during gameplay */
+.rotate-hint {
+  display: none;
+}
+@media (max-height: 430px) and (orientation: landscape) and (pointer: coarse) {
+  body[data-state="playing"] .rotate-hint {
+    display: flex;
+  }
+}

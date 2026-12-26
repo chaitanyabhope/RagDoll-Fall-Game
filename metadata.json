@@ -1,0 +1,6 @@
+{
+  "name": "Ragdoll Fall Challenge",
+  "description": "Fall hard, score big, laugh loud! Physics-based arcade game featuring jointed ragdolls, 10 obstacle courses, unlockable skins, and local progression.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

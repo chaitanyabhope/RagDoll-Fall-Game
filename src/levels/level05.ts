@@ -1,0 +1,61 @@
+import { WORLD_WIDTH, type LevelDef } from '../game/GameConfig';
+
+export const level05: LevelDef = {
+  id: 5,
+  name: 'Fan Disaster',
+  subtitle: 'Massive wind turbines blow your ragdoll across narrow gates.',
+  difficulty: 'Medium',
+  worldWidth: WORLD_WIDTH,
+  worldHeight: 3550,
+  spawnX: 450,
+  spawnY: 165,
+  finishY: 3340,
+  finishX: 450,
+  finishWidth: 500,
+  skyTop: '#0b1622',
+  skyMid: '#155e75',
+  skyBottom: '#0891b2',
+  accentColor: '#38bdf8',
+  targetScores: [1100, 2100, 3400],
+  coinReward: 165,
+  obstacles: [
+    { type: 'platform', x: 450, y: 240, width: 200, height: 26, color: '#38bdf8' },
+    // Strong left-to-right crosswind fan
+    { type: 'fan', x: 110, y: 560, width: 64, height: 180, forceX: 0.011, forceY: -0.002, range: 640 },
+    { type: 'bumper', x: 680, y: 560, radius: 40, color: '#fb923c' },
+    // Narrow passage after wind
+    { type: 'wall', x: 200, y: 920, width: 300, height: 32, color: '#334155' },
+    { type: 'wall', x: 750, y: 920, width: 220, height: 32, color: '#334155' },
+    // Right-to-left gale fan
+    { type: 'fan', x: 790, y: 1220, width: 64, height: 190, forceX: -0.012, forceY: -0.003, range: 650 },
+    { type: 'push_block', x: 350, y: 1280, width: 70, height: 70, color: '#facc15' },
+    { type: 'platform', x: 350, y: 1350, width: 230, height: 24, color: '#64748b' },
+    // Updraft cushion fan
+    { type: 'fan', x: 450, y: 1790, width: 220, height: 54, forceX: 0.002, forceY: -0.016, range: 430 },
+    { type: 'rotating_bar', x: 450, y: 1580, width: 240, height: 22, speed: 0.035, color: '#fb7185' },
+    // Alternating wind shaft
+    { type: 'fan', x: 120, y: 2080, width: 64, height: 180, forceX: 0.013, forceY: -0.002, range: 620 },
+    { type: 'banana_peel', x: 620, y: 2210, width: 68, height: 26 },
+    { type: 'ramp', x: 600, y: 2245, width: 260, height: 26, angle: -0.22, color: '#facc15' },
+    { type: 'fan', x: 780, y: 2560, width: 64, height: 190, forceX: -0.013, forceY: -0.003, range: 640 },
+    { type: 'bumper', x: 260, y: 2560, radius: 40, color: '#a855f7' },
+    { type: 'inflatable', x: 450, y: 2820, radius: 48, color: '#22d3ee' },
+    { type: 'fan', x: 450, y: 3180, width: 240, height: 50, forceX: 0, forceY: -0.012, range: 350 },
+    { type: 'bumper', x: 290, y: 3000, radius: 34, color: '#f97316' },
+    { type: 'bumper', x: 610, y: 3000, radius: 34, color: '#f97316' },
+  ],
+  coins: [
+    { x: 450, y: 450 },
+    { x: 560, y: 650 },
+    { x: 495, y: 860 },
+    { x: 495, y: 980 },
+    { x: 260, y: 1180 },
+    { x: 450, y: 1470 },
+    { x: 450, y: 1700 },
+    { x: 540, y: 2050 },
+    { x: 350, y: 2420 },
+    { x: 450, y: 2700 },
+    { x: 320, y: 2920 },
+    { x: 580, y: 2920 },
+  ],
+};

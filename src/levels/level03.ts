@@ -1,0 +1,56 @@
+import { WORLD_WIDTH, type LevelDef } from '../game/GameConfig';
+
+export const level03: LevelDef = {
+  id: 3,
+  name: 'Spinning Trouble',
+  subtitle: 'Rotating bars, sliding ledges, and a cheeky boxing glove.',
+  difficulty: 'Medium',
+  worldWidth: WORLD_WIDTH,
+  worldHeight: 3250,
+  spawnX: 210,
+  spawnY: 165,
+  finishY: 3050,
+  finishX: 450,
+  finishWidth: 500,
+  skyTop: '#0b192f',
+  skyMid: '#1e3a5f',
+  skyBottom: '#0f766e',
+  accentColor: '#facc15',
+  targetScores: [900, 1800, 3000],
+  coinReward: 130,
+  obstacles: [
+    { type: 'platform', x: 210, y: 240, width: 210, height: 26, color: '#facc15' },
+    // Rotating bars
+    { type: 'rotating_bar', x: 450, y: 520, width: 320, height: 24, speed: 0.032, color: '#f97316' },
+    { type: 'bumper', x: 180, y: 720, radius: 34, color: '#22d3ee' },
+    { type: 'moving_platform', x: 450, y: 840, width: 200, height: 26, moveX: 190, speed: 1.8, color: '#a855f7' },
+    // Pair of opposing spinners
+    { type: 'rotating_bar', x: 270, y: 1120, width: 230, height: 22, speed: -0.04, color: '#fb7185' },
+    { type: 'rotating_bar', x: 630, y: 1220, width: 230, height: 22, speed: 0.04, color: '#22d3ee' },
+    // Boxing glove surprise on the right wall
+    { type: 'boxing_glove', x: 760, y: 1470, hitSide: 'left', speed: 2.3, range: 180 },
+    { type: 'pillar', x: 300, y: 1580, width: 52, height: 220, color: '#475569' },
+    { type: 'springboard', x: 520, y: 1730, width: 150, height: 26, power: 19 },
+    // Rotating mega bar
+    { type: 'rotating_bar', x: 450, y: 2000, width: 380, height: 26, speed: 0.028, color: '#facc15' },
+    { type: 'moving_platform', x: 300, y: 2290, width: 190, height: 26, moveX: 170, speed: 2.1, phase: 0, color: '#f43f5e' },
+    { type: 'moving_platform', x: 600, y: 2490, width: 190, height: 26, moveX: 170, speed: 2.1, phase: Math.PI, color: '#22d3ee' },
+    { type: 'rubber_duck', x: 220, y: 2660, radius: 40 },
+    { type: 'rotating_bar', x: 560, y: 2740, width: 260, height: 24, speed: -0.045, color: '#a855f7' },
+    { type: 'bumper', x: 350, y: 2880, radius: 34, color: '#f97316' },
+  ],
+  coins: [
+    { x: 380, y: 390 },
+    { x: 540, y: 650 },
+    { x: 450, y: 760 },
+    { x: 270, y: 1000 },
+    { x: 630, y: 1100 },
+    { x: 560, y: 1470 },
+    { x: 520, y: 1620 },
+    { x: 450, y: 1870 },
+    { x: 350, y: 2180 },
+    { x: 580, y: 2390 },
+    { x: 240, y: 2560 },
+    { x: 560, y: 2630 },
+  ],
+};
